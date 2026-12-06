@@ -1,6 +1,7 @@
 #ifndef SET_LIST_HPP
 #define SET_LIST_HPP
 
+#include <algorithm>
 #include <iterator>
 #include <memory>
 #include <utility>
@@ -56,6 +57,18 @@ public:
 
     ListIterator begin() { return ListIterator{head}; }
     ListIterator end() { return ListIterator{}; }
+
+    // true iff value is in this set
+    bool contains(const T& value) { return std::find(begin(), end(), value) != end(); }
+
+    // inserts at the front unless already here
+    ListIterator insert(T value) {
+        ListIterator it = std::find(begin(), end(), value);
+        if (it != end())
+            return it;
+        head = std::make_shared<ListNode>(ListNode{std::move(value), head});
+        return begin();
+    }
 
 private:
     std::shared_ptr<ListNode> head = nullptr;
