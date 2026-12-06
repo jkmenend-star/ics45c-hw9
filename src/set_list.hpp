@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <iterator>
 #include <memory>
+#include <ranges>
 #include <utility>
 
 template <typename T>
@@ -54,6 +55,13 @@ public:
     static_assert(std::forward_iterator<iterator>);
 
     SetList() = default;
+
+    // construct from any input range
+    template <std::ranges::input_range Rng>
+    explicit SetList(Rng&& rng) {
+        for (auto&& value : rng)
+            insert(value);
+    }
 
     ListIterator begin() { return ListIterator{head}; }
     ListIterator end() { return ListIterator{}; }
